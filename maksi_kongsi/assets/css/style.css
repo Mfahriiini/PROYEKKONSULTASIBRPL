@@ -1,0 +1,255 @@
+/* =================================================================
+   FILE GAYA FINAL - MAKSIKONGSI BRPL (v4.0 - All Pages Integrated)
+   ================================================================= */
+
+/* 1. Variabel Global & Reset Dasar */
+:root {
+    --primary-color: #005A9C;
+    --secondary-color: #00A9E0;
+    --base-color: #e0e5ec; /* Warna dasar Neumorphism */
+    --shadow-dark: #a3b1c6;
+    --shadow-light: #ffffff;
+    --text-color: #333;
+    --border-radius: 15px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--base-color);
+    color: var(--text-color);
+}
+
+/* 2. Header & Navigasi Utama */
+.header {
+    background: var(--primary-color);
+    color: var(--shadow-light);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--secondary-color);
+}
+.header .brand { font-size: 1.5em; font-weight: bold; }
+nav a { color: var(--shadow-light); margin-left: 15px; text-decoration: none; padding: 8px 12px; border-radius: 6px; transition: background-color 0.3s; }
+nav a:hover { background-color: var(--secondary-color); }
+
+/* 3. TATA LETAK APLIKASI UTAMA (APP LAYOUT) */
+.app-layout {
+    display: flex;
+    padding: 25px;
+    gap: 25px;
+    min-height: calc(100vh - 150px);
+}
+
+/* 4. SIDEBAR KIRI (USER DASHBOARD) */
+.app-sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.sidebar-card {
+    background: var(--base-color);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    box-shadow: 7px 7px 15px var(--shadow-dark), -7px -7px 15px var(--shadow-light);
+}
+.sidebar-card h3, .sidebar-card h4 { margin-top: 0; color: var(--primary-color); }
+.sidebar-card hr { border: 0; height: 1px; background: var(--shadow-dark); margin: 15px 0; }
+
+/* 5. KONTEN UTAMA (USER & ADMIN DASHBOARD) */
+.app-main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.content-card {
+    background: var(--base-color);
+    border-radius: var(--border-radius);
+    padding: 30px;
+    box-shadow: 7px 7px 15px var(--shadow-dark), -7px -7px 15px var(--shadow-light);
+}
+.content-card h3 { margin-top: 0; }
+
+/* 6. GAYA FORM 3D (Neumorphism) */
+.form-3d { display: flex; flex-direction: column; gap: 20px; }
+.form-3d .form-group label { font-weight: bold; display: block; margin-bottom: 8px; }
+.form-3d .form-row { display: flex; gap: 20px; }
+.form-3d .form-row .form-group { flex: 1; }
+.form-3d input, .form-3d textarea, .form-3d .input-file, .form-3d select {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background: var(--base-color);
+    font-size: 1em;
+    color: var(--text-color);
+    box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light);
+}
+.form-3d button {
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease-out;
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+}
+.form-3d button:active { box-shadow: inset 5px 5px 10px var(--shadow-dark), inset -5px -5px 10px var(--shadow-light); }
+
+/* 7. SCROLL PROYEK HORIZONTAL */
+.project-scroll-container { display: flex; overflow-x: auto; padding: 10px; margin: 0 -10px; gap: 20px; scrollbar-width: none; }
+.project-scroll-container::-webkit-scrollbar { display: none; }
+.project-card {
+    flex: 0 0 280px;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    background: var(--base-color);
+    box-shadow: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.project-card h4 { margin-top: 0; }
+.download-btn { display: block; text-align: center; padding: 10px; background: var(--primary-color); color: white; text-decoration: none; border-radius: 8px; margin-top: 15px; font-weight: bold; }
+.download-btn:hover { background: var(--secondary-color); }
+
+/* 8. LABEL STATUS & ROLE */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.stat-item, .project-status { padding: 5px 10px; border-radius: 20px; font-size: 0.9em; color: white; text-align: center; font-weight: bold; }
+.stat-item span { display: block; font-size: 1.8em; }
+.submitted { background-color: #ffc107; }
+.in-progress { background-color: #17a2b8; }
+.review { background-color: #6f42c1; }
+.completed { background-color: #28a745; }
+.role-tag { padding: 4px 10px; border-radius: 20px; font-size: 0.8em; color: white; font-weight: bold; }
+.role-tag.role-admin { background-color: #dc3545; }
+.role-tag.role-user { background-color: #28a745; }
+
+/* 9. GAYA HALAMAN LOGIN & REGISTER */
+.login-layout { display: flex; justify-content: center; align-items: center; padding: 50px 20px; min-height: calc(100vh - 150px); }
+.login-card { width: 100%; max-width: 450px; padding: 40px; background: var(--base-color); border-radius: 20px; box-shadow: 10px 10px 20px var(--shadow-dark), -10px -10px 20px var(--shadow-light); text-align: center; }
+.login-card h3 { margin-top: 0; font-size: 1.8em; color: var(--primary-color); }
+.login-card p { color: #555; margin-bottom: 25px; }
+.login-card .form-group label { text-align: left; }
+.login-footer { margin-top: 20px; font-size: 0.9em; }
+.login-footer a { color: var(--primary-color); font-weight: bold; text-decoration: none; }
+.login-footer a:hover { text-decoration: underline; }
+.error-message { background-color: #f8d7da; color: #721c24; padding: 12px; border: 1px solid #f5c6cb; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+.success-message { background-color: #d4edda; color: #155724; padding: 12px; border: 1px solid #c3e6cb; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+
+/* 10. GAYA ADMIN DASHBOARD (TABEL & AKSI) */
+.table-container { overflow-x: auto; }
+.table-container table { width: 100%; border-collapse: collapse; }
+.table-container th, .table-container td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--shadow-dark); }
+.table-container th { background-color: var(--primary-color); color: white; font-weight: bold; }
+.action-btn { display: inline-block; padding: 6px 12px; border-radius: 6px; text-decoration: none; color: white; font-weight: bold; border: none; cursor: pointer; margin: 2px; }
+.action-btn.edit { background-color: var(--secondary-color); }
+.action-btn.delete { background-color: #c82333; }
+.stage-form { display: flex; gap: 10px; box-shadow: none; }
+.stage-form select, .stage-form button { padding: 8px; border-radius: 6px; border: 1px solid #ccc; box-shadow: none; }
+.stage-form button { background-color: var(--primary-color); color: white; font-weight: normal; }
+
+/* 11. RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .app-layout { flex-direction: column; }
+    .app-sidebar { width: 100%; }
+    .form-row { flex-direction: column; }
+}
+
+.footer { text-align:center; padding:20px; color:#666; margin-top: 25px;}
+
+/* --- Tambahan untuk Stepper/Progress Bar di Dashboard (Visualisasi Alur) --- */
+.stepper-container {
+    display: flex;
+    justify-content: space-between;
+    margin: 40px 0;
+    position: relative;
+    padding: 0 10px;
+}
+
+.stepper-container::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10px;
+    right: 10px;
+    height: 4px;
+    background-color: var(--shadow-dark);
+    z-index: 1;
+}
+
+.step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.step-icon {
+    width: 35px;
+    height: 35px;
+    line-height: 35px;
+    border-radius: 50%;
+    background-color: var(--shadow-light);
+    color: var(--primary-color);
+    font-weight: bold;
+    margin: 0 auto 10px;
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+    transition: all 0.3s;
+    border: 3px solid var(--shadow-dark);
+    /* Untuk ikon ceklis */
+    font-size: 1.2em; 
+}
+
+/* Garis progress (Warna Biru) */
+.stepper-container::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 10px;
+    width: 0%; /* Default 0% */
+    height: 4px;
+    background-color: var(--primary-color);
+    z-index: 1;
+    transition: width 0.8s ease-out;
+}
+
+/* Atur lebar garis progress berdasarkan tahapan (membutuhkan sedikit JS jika ingin animasi sempurna, tapi kita buat statis dulu) */
+.step.completed:last-of-type ~ .stepper-container::after { width: 100%; }
+/* CSS di sini hanya untuk style visual, logika width harus di JS atau PHP inline */
+
+.step.active .step-icon {
+    background-color: var(--secondary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 4px 4px 8px var(--primary-color), -4px -4px 8px var(--shadow-light);
+}
+
+.step.completed .step-icon {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    box-shadow: 4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+}
+
+.step-label {
+    font-size: 0.85em;
+    color: #555;
+    margin-top: 5px;
+    padding: 0 5px;
+}
+
+.step.active .step-label {
+    font-weight: bold;
+    color: var(--primary-color);
+}
